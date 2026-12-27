@@ -1,6 +1,6 @@
 # themble-grammars
 
-Tree-sitter 0.25.10 and 13 grammars as one [Blood](https://github.com/anomalyco/blood) package, used by [themble](https://github.com/arobida/themble): Rust, Python, JavaScript, TypeScript, TSX, Go, Java, C, C++, Kotlin, Ruby, PHP and Swift. The C source is compiled into your build, so you need Clang 16+.
+Tree-sitter 0.25.10 and 18 grammars as one [Blood](https://github.com/anomalyco/blood) package, used by [themble](https://github.com/arobida/themble): Rust, Python, JavaScript, TypeScript, TSX, Go, Java, C, C++, Kotlin, Ruby, PHP, Swift, C#, Bash, HTML, CSS and JSON. The C source is compiled into your build, so you need Clang 16+.
 
 ```bash
 blood pkg add github:arobida/themble-grammars@v0.1.0 --name themble_grammars --allow-ffi
@@ -30,3 +30,8 @@ provide { themble_grammars.TreeSitter } {
 | `rust` | tree-sitter-rust 0.24.2 |
 | `swift` | tree-sitter-swift 0.7.2 |
 | `typescript` | tree-sitter-typescript 0.23.2 |
+| `csharp` | tree-sitter-c-sharp 0.23.1 |
+| `bash` | tree-sitter-bash 0.23.3 |
+| `html` | tree-sitter-html 0.23.2 |
+| `css` | tree-sitter-css 0.23.2 |
+| `json` | tree-sitter-json 0.24.8 |

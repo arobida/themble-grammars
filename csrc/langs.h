@@ -12,7 +12,12 @@ const TSLanguage *tree_sitter_kotlin(void);
 const TSLanguage *tree_sitter_ruby(void);
 const TSLanguage *tree_sitter_php(void);
 const TSLanguage *tree_sitter_swift(void);
-#define BSG_BUILTIN 13
+const TSLanguage *tree_sitter_c_sharp(void);
+const TSLanguage *tree_sitter_bash(void);
+const TSLanguage *tree_sitter_html(void);
+const TSLanguage *tree_sitter_css(void);
+const TSLanguage *tree_sitter_json(void);
+#define BSG_BUILTIN 18
 static const TSLanguage *(*const bsg_builtin[])(void) = {
   tree_sitter_rust,
   tree_sitter_python,
@@ -27,4 +32,9 @@ static const TSLanguage *(*const bsg_builtin[])(void) = {
   tree_sitter_ruby,
   tree_sitter_php,
   tree_sitter_swift,
+  tree_sitter_c_sharp,
+  tree_sitter_bash,
+  tree_sitter_html,
+  tree_sitter_css,
+  tree_sitter_json,
 };
