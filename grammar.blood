@@ -1,12 +1,12 @@
 namespace themble_grammars
 
 /// Grammar ids: the order must match `csrc/langs.h`.
-pub const LANGS: [str; 24] = ["rust", "python", "javascript", "typescript", "tsx", "go", "java", "c", "cpp", "kotlin", "ruby", "php", "swift", "csharp", "bash", "html", "css", "json", "lua", "toml", "scala", "haskell", "zig", "elixir"]
+pub const LANGS: [str; 29] = ["rust", "python", "javascript", "typescript", "tsx", "go", "java", "c", "cpp", "kotlin", "ruby", "php", "swift", "csharp", "bash", "html", "css", "json", "lua", "toml", "scala", "haskell", "zig", "elixir", "sql", "markdown", "markdown_inline", "yaml", "dart"]
 
 /// Grammar id for a file, or `None` when there is no grammar for `language`.
 pub fn grammar_for(file_path: str, language: str) -> Option<u32> {
     let is_tsx = language == "typescript" && std.text.ascii_lower_str(file_path).ends_with(".tsx")
-    for i in 0..24 {
+    for i in 0..29 {
         if (is_tsx && LANGS[i] == "tsx") || (!is_tsx && LANGS[i] == language) { return .Some(i.to_u32()) }
     }
     .None
@@ -27,12 +27,17 @@ test "tsx files get their own grammar and unknown languages get none" {
     assert grammar_for("a.hs", "haskell") == .Some(21)
     assert grammar_for("a.zig", "zig") == .Some(22)
     assert grammar_for("a.ex", "elixir") == .Some(23)
+    assert grammar_for("a.sql", "sql") == .Some(24)
+    assert grammar_for("a.md", "markdown") == .Some(25)
+    assert grammar_for("", "markdown_inline") == .Some(26)
+    assert grammar_for("a.yaml", "yaml") == .Some(27)
+    assert grammar_for("a.dart", "dart") == .Some(28)
     assert grammar_for("a.ml", "ocaml") == .None
 }
 
 test "every bundled grammar parses" {
     provide { TreeSitter } {
-        for i in 0..24 {
+        for i in 0..29 {
             assert TreeSitter.kind_count(i.to_u32()) > 0
             assert parse(i.to_u32(), std.bytes.of_str("x"), []).nodes.len() > 0
         }
