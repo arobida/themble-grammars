@@ -3,7 +3,7 @@
 Tree-sitter 0.25.10 and 27 grammars as one [Blood](https://github.com/anomalyco/blood) package, used by [themble](https://github.com/arobida/themble): Rust, Python, JavaScript, TypeScript, TSX, Go, Java, C, C++, Kotlin, Ruby, PHP, Swift, C#, Bash, HTML, CSS, JSON, Lua, TOML, Scala, Haskell, Zig, Elixir, Markdown, YAML and Dart. The C source is compiled into your build, so you need Clang 16+.
 
 ```bash
-blood pkg add github:arobida/themble-grammars@v0.4.1 --name themble_grammars --allow-ffi
+blood pkg add github:arobida/themble-grammars@v0.4.2 --name themble_grammars --allow-ffi
 ```
 
 ```blood
